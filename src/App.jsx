@@ -52,6 +52,20 @@ function App() {
       setMessage("เพิ่มไม่สำเร็จ (ต้องล็อคอินก่อน)")
     }
   }
+  async function deleteVideo(id) {
+    const response = await fetch(`http://127.0.0.1:8000/videos/${id}`,{
+      method: "DELETE",
+      headers:{
+        "Authorization":`Bearer ${token}`
+      },
+    })
+    if (response.status === 200){
+      setMessage("ลบสำเร็จ")
+      loadVideos()
+    } else{
+      setMessage("ลบไม่สำเร็จ (ต้องล็อคอิน)")
+    }
+  }
   return (
     <div>
       <h1>สถิติวิดีโอ</h1>
@@ -82,6 +96,7 @@ function App() {
               <td>{v.title}</td>
               <td>{v.views}</td>
               <td>{v.likes}</td>
+              <td><button onClick={() => deleteVideo(v.id)}>ลบ</button></td>
             </tr>
             ))}
         </tbody>
